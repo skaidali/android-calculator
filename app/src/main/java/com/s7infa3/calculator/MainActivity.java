@@ -43,6 +43,22 @@ public class MainActivity extends AppCompatActivity {
             String result = model.addDot(current);
             resultDisplay.setText(result);
         });
+
+        // Connecter les boutons operation
+        setOperatorListener(R.id.buttonAdd, "+");
+        setOperatorListener(R.id.buttonSub, "−");
+        setOperatorListener(R.id.buttonMul, "×");
+        setOperatorListener(R.id.buttonDiv, "÷");
+
+        // Connecter le bouton égal
+        Button buttonEqual = findViewById(R.id.buttonEqual);
+
+        buttonEqual.setOnClickListener(v -> {
+
+            String current = resultDisplay.getText().toString();
+            String result = model.calculate(current);
+            resultDisplay.setText(result);
+        });
     }
 
 
@@ -57,6 +73,19 @@ public class MainActivity extends AppCompatActivity {
             String digit = button.getText().toString();
             String current = resultDisplay.getText().toString();
             String result = model.addDigit(current, digit);
+            resultDisplay.setText(result);
+        });
+    }
+
+    // Connecter un bouton operation
+    private void setOperatorListener(int buttonId, String operator) {
+
+        Button button = findViewById(buttonId);
+
+        button.setOnClickListener(v -> {
+
+            String current = resultDisplay.getText().toString();
+            String result = model.setOp(current, operator);
             resultDisplay.setText(result);
         });
     }
