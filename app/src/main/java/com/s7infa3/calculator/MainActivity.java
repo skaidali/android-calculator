@@ -59,6 +59,14 @@ public class MainActivity extends AppCompatActivity {
             String result = model.calculate(current);
             resultDisplay.setText(result);
         });
+
+        // Connecter le bouton clear
+        Button buttonClear = findViewById(R.id.buttonClear);
+
+        buttonClear.setOnClickListener(v -> {
+            model.clear();
+            resultDisplay.setText("0");
+        });
     }
 
 
