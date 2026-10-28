@@ -1,24 +1,50 @@
+
 package com.s7infa3.calculator;
 
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+
+    private TextView resultDisplay;
+    private CalculatorModel model;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+
+
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        resultDisplay = findViewById(R.id.resultDisplay);
+        model = new CalculatorModel();
+
+        // Connecter les boutons chiffres
+        setDigitListener(R.id.button0);
+        setDigitListener(R.id.button1);
+        setDigitListener(R.id.button2);
+        setDigitListener(R.id.button3);
+        setDigitListener(R.id.button4);
+        setDigitListener(R.id.button5);
+        setDigitListener(R.id.button6);
+        setDigitListener(R.id.button7);
+        setDigitListener(R.id.button8);
+        setDigitListener(R.id.button9);
+    }
+
+    // Connecter un bouton chiffre
+    private void setDigitListener(int buttonId) {
+
+        Button button = findViewById(buttonId);
+
+        button.setOnClickListener(v -> {
+
+            String digit = button.getText().toString();
+            String current = resultDisplay.getText().toString();
+            String result = model.addDigit(current, digit);
+            resultDisplay.setText(result);
         });
     }
 }
