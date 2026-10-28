@@ -6,6 +6,7 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import android.content.SharedPreferences;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -19,6 +20,15 @@ public class MainActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_main);
         resultDisplay = findViewById(R.id.resultDisplay);
+
+        // Restaurer le dernier résultat sauvegardé
+        SharedPreferences savedPreferences =
+                getSharedPreferences("CalculatorPrefs", MODE_PRIVATE);
+
+        String lastResult = savedPreferences.getString("lastResult", "0");
+
+        resultDisplay.setText(lastResult);
+
         model = new CalculatorModel();
 
         // Connecter les boutons chiffres
@@ -58,6 +68,13 @@ public class MainActivity extends AppCompatActivity {
             String current = resultDisplay.getText().toString();
             String result = model.calculate(current);
             resultDisplay.setText(result);
+
+            SharedPreferences preferences =
+                    getSharedPreferences("CalculatorPrefs", MODE_PRIVATE);
+
+            preferences.edit()
+                    .putString("lastResult", result)
+                    .apply();
         });
 
         // Connecter le bouton clear
