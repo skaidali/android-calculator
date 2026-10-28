@@ -32,7 +32,20 @@ public class MainActivity extends AppCompatActivity {
         setDigitListener(R.id.button7);
         setDigitListener(R.id.button8);
         setDigitListener(R.id.button9);
+
+
+        // Connecter le bouton point pour les nombres à virgule
+        Button buttonDot = findViewById(R.id.buttonDot);
+
+        buttonDot.setOnClickListener(v -> {
+
+            String current = resultDisplay.getText().toString();
+            String result = model.addDot(current);
+            resultDisplay.setText(result);
+        });
     }
+
+
 
     // Connecter un bouton chiffre
     private void setDigitListener(int buttonId) {
